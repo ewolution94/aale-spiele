@@ -79,7 +79,7 @@ This mirrors Cantina and Atrium:
 | `PORT` / `--port` | `8080` | Listen port |
 | `HOST` | `0.0.0.0` | Listen address |
 | `AALE_SPIELE_CENSUS` | off | Census's ingest origin, `http://census:4901` on the NAS |
-| `DASHBOARD_URL` | off | Dashboard's apps' port, `http://dashboard:8081` on the NAS: the games on and off and in order, and the language and theme a device that hasn't picked starts from (the family's, or Aale Spiele's own). Off or down: every game, and the built-in language and theme, as before |
+| `DASHBOARD_URL` | off | Dashboard's apps' port, `http://dashboard:8081` on the NAS: the games on and off and in order, and the language and theme a device that hasn't picked starts from (the family's, or Aale Spiele's own), and the feedback button's relay (`server/feedback.mjs`). Off or down: every game, and the built-in language and theme, as before |
 
 ## Project layout
 

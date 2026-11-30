@@ -13,6 +13,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { createCensus } from './census.mjs';
+import { createFeedback } from './feedback.mjs';
 import { createConfig } from '../vendor/ewo/elements/config-server.js';
 
 const portFlag = process.argv.indexOf('--port');
@@ -60,6 +61,8 @@ const SECURITY_HEADERS = {
 };
 
 const census = createCensus({ target: process.env.AALE_SPIELE_CENSUS ?? '', site: 'aale-spiele' });
+// The feedback button's script and its reports, relayed to Dashboard (server/feedback.mjs).
+const feedback = createFeedback({ target: process.env.DASHBOARD_URL ?? '', site: 'aale-spiele' });
 const compressed = new Map();
 
 // Dashboard's values for this app, checked against the manifest the build wrote from games.ts.
@@ -171,6 +174,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (await census(req, res)) return;
+    if (await feedback(req, res)) return;
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405).end();
       return;
