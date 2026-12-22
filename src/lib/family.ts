@@ -26,6 +26,8 @@ export function manifest(games: readonly Game[]) {
   return {
     app: 'aale-spiele',
     version: 1,
+    // The words for update notices, one draft per release note (tests/notices.test.mjs).
+    notices: [],
     settings: {
       games: {
         type: 'items',

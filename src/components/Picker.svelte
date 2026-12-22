@@ -17,6 +17,8 @@
   /** What the reel holds: one row at rest, the whole strip while it spins. null is the idle row. */
   let rows: (Game | null)[] = $state.raw([null]);
   let spinning = $state(false);
+  // No update notice over the draw (Dashboard's script reads this).
+  $effect(() => void document.documentElement.toggleAttribute('data-notice-wait', spinning));
   let reel: EwoSlotReel;
 
   async function draw() {
