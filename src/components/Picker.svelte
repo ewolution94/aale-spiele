@@ -21,8 +21,11 @@
   $effect(() => void document.documentElement.toggleAttribute('data-notice-wait', spinning));
   let reel: EwoSlotReel;
 
-  async function draw() {
+  let actions: HTMLElement;
+
+  async function draw(event: MouseEvent) {
     if (spinning || !pool.length) return;
+    const byKey = event.detail === 0;
     const previous = chosen ? pool.findIndex((g) => g.slug === chosen!.slug) : -1;
     // The winner first, from crypto; the reel only plays its way there.
     const target = drawIndex(pool.length, previous);
@@ -38,6 +41,9 @@
     rows = [winner];
     chosen = winner;
     spinning = false;
+    // The pressed button was off while the reel ran (or is gone): the keyboard goes on at "Draw again".
+    await tick();
+    if (byKey && (document.activeElement === document.body || !document.activeElement)) actions.querySelector<HTMLElement>('.again')?.focus({ preventScroll: true });
 
     const box = reel.getBoundingClientRect();
     ripple(box.left + box.width / 2, box.top + box.height / 2, [winner.ground[0], winner.spark, winner.ground[1]]);
@@ -67,7 +73,8 @@
 
   <p class="text" class:hidden={spinning || !chosen}>{chosen ? chosen.text[i18n.lang] : ''}</p>
 
-  <div class="actions">
+  <!-- svelte-ignore a11y_no_static_element_interactions -- a held key is one press -->
+  <div class="actions" bind:this={actions} onkeydown={(e) => e.repeat && (e.key === 'Enter' || e.key === ' ') && e.preventDefault()}>
     {#if chosen}
       <a
         class="play"

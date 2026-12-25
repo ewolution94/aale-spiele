@@ -27,7 +27,14 @@ export function manifest(games: readonly Game[]) {
     app: 'aale-spiele',
     version: 1,
     // The words for update notices, one draft per release note (tests/notices.test.mjs).
-    notices: [],
+    notices: [
+      {
+        note: 'By keyboard, Enter draws again right after a draw.',
+        title: { en: 'Enter draws again', de: 'Enter lost weiter aus' },
+        body: { de: 'Nach dem Auslosen steht die Tastatur gleich auf „Nochmal“: Enter lost das nächste Spiel aus.' },
+        href: '/',
+      },
+    ],
     settings: {
       games: {
         type: 'items',

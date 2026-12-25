@@ -59,6 +59,7 @@ npm install
 npm run dev          # http://localhost:5620 (5600 is the NAS port)
 npm run check        # svelte-check / TypeScript
 npm test             # unit tests: the games, the draw, Dashboard's manifest and values, the Census forwarder (Node 24+)
+node ../folio/e2e/run.mjs aale-spiele   # the browser tests (tests/e2e/app.mjs), local only, with Folio's checkout next door
 npm run build && npm start   # production server on :8080 (or --port 5621)
 ```
 
