@@ -11,6 +11,7 @@ jobs:
   verify:
     name: Typecheck, test, build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     permissions:
       contents: read
@@ -66,7 +67,7 @@ jobs:
           # theme), every game in /games.json, the manifest built from games.ts.
           curl -sf http://127.0.0.1:5699/ | grep -q '<script type="application/json" id="ewo-config">{"games":\[{"id":"skribbl","on":true}'
           curl -sf http://127.0.0.1:5699/ | grep -q '"lang":"system","theme":"system"}</script>'
-          test "$(curl -sf http://127.0.0.1:5699/games.json | grep -o '"slug":' | wc -l | tr -d ' ')" = 20
+          test "$(curl -sf http://127.0.0.1:5699/games.json | grep -o '"slug":' | wc -l | tr -d ' ')" = 19
           curl -sf http://127.0.0.1:5699/ewo.config.json | grep -q '"app": "aale-spiele"'
 
       # The server against a stand-in for Dashboard's apps' port: it takes the manifest, a game
@@ -85,6 +86,6 @@ jobs:
           DASHBOARD_URL=http://127.0.0.1:5698 PORT=5697 node server/server.mjs &
           for _ in $(seq 1 20); do curl -sf http://127.0.0.1:5697/healthz && break; sleep 0.5; done
           for _ in $(seq 1 20); do curl -sf http://127.0.0.1:5697/games.json | grep -q '"slug":"skribbl"' || break; sleep 0.5; done
-          test "$(curl -sf http://127.0.0.1:5697/games.json | grep -o '"slug":' | wc -l | tr -d ' ')" = 19
+          test "$(curl -sf http://127.0.0.1:5697/games.json | grep -o '"slug":' | wc -l | tr -d ' ')" = 18
           curl -sf http://127.0.0.1:5697/ | grep -q '{"id":"skribbl","on":false}'
           curl -sf http://127.0.0.1:5697/ | grep -q '"lang":"en","theme":"dark"}</script>'

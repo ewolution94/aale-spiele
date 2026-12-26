@@ -29,6 +29,12 @@ export function manifest(games: readonly Game[]) {
     // The words for update notices, one draft per release note (tests/notices.test.mjs).
     notices: [
       {
+        note: 'Songlio is off the list: its site is gone.',
+        title: { en: 'Songlio is gone', de: 'Songlio ist weg' },
+        body: { de: 'Unter der Adresse von Songlio gibt es das Spiel nicht mehr. Es steht deshalb nicht mehr auf der Liste und wird nicht mehr ausgelost.' },
+        href: '/',
+      },
+      {
         note: 'By keyboard, Enter draws again right after a draw.',
         title: { en: 'Enter draws again', de: 'Enter lost weiter aus' },
         body: { de: 'Nach dem Auslosen steht die Tastatur gleich auf „Nochmal“: Enter lost das nächste Spiel aus.' },

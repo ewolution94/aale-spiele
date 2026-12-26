@@ -130,20 +130,6 @@ export const GAMES: Game[] = [
     },
   },
   {
-    slug: 'songlio',
-    name: 'Songlio',
-    url: 'https://songl.io/',
-    group: 'guessing',
-    modes: ['ffa'],
-    ground: ['#e07bff', '#a531db'],
-    ink: '#ffffff',
-    spark: '#5ef0d0',
-    text: {
-      de: 'Alle wählen einen Song, alle hören 20 Sekunden davon und raten. Je schneller, desto mehr Punkte.',
-      en: 'Everyone picks a song, everyone hears 20 seconds of it and guesses. The faster, the more points.',
-    },
-  },
-  {
     slug: 'guess-the-price',
     name: 'Guess the Price',
     url: 'https://guess-the-price.de/',

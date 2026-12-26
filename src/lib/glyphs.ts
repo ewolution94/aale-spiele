@@ -19,8 +19,6 @@ export const GLYPHS: Record<string, string> = {
   travle: '<circle class="i" cx="16" cy="47" r="4.5"/><path class="i" d="M19.5 43 L27 32 L36 38 L44 26"/><circle class="k" cx="47.5" cy="20.5" r="4.8"/>',
   // A painting from a prompt; the spark is its sun.
   impromptu: '<rect class="i" x="11" y="13" width="42" height="38" rx="8"/><path class="i" d="M18 44 L27 33 L34 40 L39 35 L46 43"/><circle class="k" cx="40" cy="24" r="4.5"/>',
-  // A note; the spark is its head.
-  songlio: '<path class="i" d="M37 44 V14 C42 16 47 19 47 26"/><circle class="k" cx="30" cy="44" r="7.5"/>',
   // A gauge: how close was the guess. The spark is the needle's pivot.
   'guess-the-price': '<path class="i" d="M13 43 A19 19 0 0 1 51 43"/><path class="i" d="M32 43 L41 30"/><circle class="k" cx="32" cy="43" r="5"/>',
   // Schätzle's own mark (schaetzle/brand): "Was kostet das?", the dot is the guess.
