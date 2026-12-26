@@ -15,6 +15,7 @@ const landed = (page) => page.locator('.picker .again:not(:disabled)').waitFor({
 const shown = (page) => page.locator('ewo-slot-reel .row .title').innerText();
 
 export default {
+  align: ['.bar', 'main'],
   pages: [{ name: 'home', path: '/', ready: '.picker .go' }],
   sheets: [{ name: 'settings', opener: (page) => page.locator('ewo-settings-button button') }],
 
